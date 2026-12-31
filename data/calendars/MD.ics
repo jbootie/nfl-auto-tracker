@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Football Autograph Tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:Football autograph signings in MD
+X-WR-CALNAME:Football autograph signings in MD
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:UTC
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:5045c65ca70a7163710c@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270116T200000Z
+DTEND:20270116T220000Z
+SUMMARY:Jermaine Lewis autograph signing
+LOCATION:Glen Burnie Elks Lodge\, 878 Stevenson Road\, Severn\, MD
+DESCRIPTION:Baltimore Celebfest\nTime: 3 to 5 p.m. (local)\nPrice: $10 card
+ s\, $20 other items\nFree admission from 1 p.m.\nCheck the organizer's pag
+ e before you travel: players cancel and tickets sell out.\nhttps://baltimo
+ recelebfest.com/
+URL:https://baltimorecelebfest.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f06fa581245a1e97aec5@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270116T200000Z
+DTEND:20270116T210000Z
+SUMMARY:Joe Washington autograph signing
+LOCATION:Glen Burnie Elks Lodge\, 878 Stevenson Road\, Severn\, MD
+DESCRIPTION:Baltimore Celebfest\nTime: 3 to 4 p.m. (local)\nPrice: $10 card
+ s\, $20 other items\nFree admission from 1 p.m.\nCheck the organizer's pag
+ e before you travel: players cancel and tickets sell out.\nhttps://baltimo
+ recelebfest.com/
+URL:https://baltimorecelebfest.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

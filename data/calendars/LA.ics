@@ -1,0 +1,32 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Football Autograph Tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:Football autograph signings in LA
+X-WR-CALNAME:Football autograph signings in LA
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:UTC
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ca61ef367e6335461f5b@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270109T000000Z
+DURATION:PT1H
+SUMMARY:Chris Olave autograph signing
+LOCATION:House of Cards\, 710 Canal Street\, New Orleans\, LA
+DESCRIPTION:Store opening\nTime: 6 p.m. (local)\nPrice: From $99\nFree to a
+ ttend. Buy autographs online ahead of time\nCheck the organizer's page bef
+ ore you travel: players cancel and tickets sell out.\nhttps://officialhous
+ eofcards.com/canal-st-grand-opening-event
+URL:https://officialhouseofcards.com/canal-st-grand-opening-event
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

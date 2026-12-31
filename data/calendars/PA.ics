@@ -1,0 +1,50 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Football Autograph Tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:Football autograph signings in PA
+X-WR-CALNAME:Football autograph signings in PA
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:UTC
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:fd14e991855f0d66202c@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270105T230000Z
+DURATION:PT1H
+SUMMARY:Zach Ertz autograph signing
+LOCATION:Dynasty Sports & Framing\, Oxford Valley Mall\, 2300 E. Lincoln Hi
+ ghway\, Langhorne\, PA
+DESCRIPTION:Store signing\nTime: 6 p.m. (local)\nPrice: From $119\nTickets 
+ showed as sold out on Dec 31\nCheck the organizer's page before you travel
+ : players cancel and tickets sell out.\nhttps://shopdynastysports.com/prod
+ ucts/zach-ertz-philly-legend-experience-tickets
+URL:https://shopdynastysports.com/products/zach-ertz-philly-legend-experien
+ ce-tickets
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f9c330d0eb2297dd1d42@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270115T230000Z
+DTEND:20270116T000000Z
+SUMMARY:Kordell Stewart autograph signing
+LOCATION:Baseball Card Castle\, 20555 Route 19\, Cranberry Township\, PA
+DESCRIPTION:Store signing\nTime: 6 to 7 p.m. (local)\nPrice: not listed\nLi
+ mited to 200 tickets\, one autograph each\nCheck the organizer's page befo
+ re you travel: players cancel and tickets sell out.\nhttps://www.eventbrit
+ e.com/e/kordell-stewart-autograph-session-jan-15-2027-tickets-200774289805
+ 5
+URL:https://www.eventbrite.com/e/kordell-stewart-autograph-session-jan-15-2
+ 027-tickets-2007742898055
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,5 +1,6 @@
 """Checks the data files. Runs on every pull request."""
 import datetime, json, pathlib, re, sys
+import calendars
 
 root = pathlib.Path(__file__).resolve().parent.parent / "data"
 load = lambda n: json.loads((root / f"{n}.json").read_text(encoding="utf-8"))
@@ -61,6 +62,11 @@ for i, e in enumerate(load("events"), 1):
     key = (e["player"], e["date"], e["place"])
     check(key not in seen, w, "duplicate")
     seen.add(key)
+
+if not errors:
+    old = calendars.stale()
+    check(not old, "calendars", f"{len(old)} feeds are out of date. Run: python3 scripts/calendars.py")
+check({e["place"][-2:] for e in load("events") if isinstance(e.get("place"), str)} <= set(calendars.STATES), "events", "unknown state")
 
 camps = load("camps")
 for c in camps:

@@ -1,0 +1,92 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Football Autograph Tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:Football autograph signings in CA
+X-WR-CALNAME:Football autograph signings in CA
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:UTC
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:cc63357b986d74380d86@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270103T190000Z
+DTEND:20270103T200000Z
+SUMMARY:Jeff Garcia autograph signing
+LOCATION:Hilton Santa Clara\, 4949 Great America Parkway\, Santa Clara\, CA
+DESCRIPTION:End Zone Tailgate Party\nTime: 11 a.m. to noon (local)\nPrice: 
+ $30\nBefore the 49ers and Eagles game\nNot confirmed by the organizer.\nCh
+ eck the organizer's page before you travel: players cancel and tickets sel
+ l out.\nhttps://mjmauthentics.com/shop/ols/categories/autograph-signings
+URL:https://mjmauthentics.com/shop/ols/categories/autograph-signings
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:53eb004d622aaa3e77db@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270103T183000Z
+DTEND:20270103T193000Z
+SUMMARY:Ricky Watters autograph signing
+LOCATION:Hilton Santa Clara\, 4949 Great America Parkway\, Santa Clara\, CA
+DESCRIPTION:End Zone Tailgate Party\nTime: 10:30 to 11:30 a.m. (local)\nPri
+ ce: $50\nBefore the 49ers and Eagles game\nNot confirmed by the organizer.
+ \nCheck the organizer's page before you travel: players cancel and tickets
+  sell out.\nhttps://mjmauthentics.com/shop/ols/categories/autograph-signin
+ gs
+URL:https://mjmauthentics.com/shop/ols/categories/autograph-signings
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bff733fda91ea6eea1ea@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270118
+SUMMARY:Joe Montana autograph signing (day and time not announced)
+LOCATION:Santa Clara Convention Center\, 5001 Great America Parkway\, Santa
+  Clara\, CA
+DESCRIPTION:Cardshow Con\nDay and time not announced\nPrice: From $295\nSho
+ w admission is separate\nNot confirmed by the organizer.\nCheck the organi
+ zer's page before you travel: players cancel and tickets sell out.\nhttps:
+ //www.cardshowcon.com/joe-montana
+URL:https://www.cardshowcon.com/joe-montana
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:52168fd184a2dfb9033c@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Kaelon Black autograph signing (time not announced)
+LOCATION:Santa Clara County Fairgrounds\, 344 Tully Road\, San Jose\, CA
+DESCRIPTION:East Bay Card Show\nTime not announced\nPrice: $50\nShow admiss
+ ion is separate\, from $15\nCheck the organizer's page before you travel: 
+ players cancel and tickets sell out.\nhttps://www.tenthinningcardshow.com/
+ event-details/east-bay-card-show-feb-6-7
+URL:https://www.tenthinningcardshow.com/event-details/east-bay-card-show-fe
+ b-6-7
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:078f0197110c03df5548@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Osa Odighizuwa autograph signing (time not announced)
+LOCATION:Santa Clara County Fairgrounds\, 344 Tully Road\, San Jose\, CA
+DESCRIPTION:East Bay Card Show\nTime not announced\nPrice: $50\nShow admiss
+ ion is separate\, from $15\nCheck the organizer's page before you travel: 
+ players cancel and tickets sell out.\nhttps://www.tenthinningcardshow.com/
+ event-details/east-bay-card-show-feb-6-7
+URL:https://www.tenthinningcardshow.com/event-details/east-bay-card-show-fe
+ b-6-7
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
