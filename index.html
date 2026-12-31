@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Football Autograph Tracker</title>
-<meta name="description" content="Where NFL players have been seen signing autographs, how each training camp handles signing, and likely 2027 camp ticket dates.">
+<meta name="description" content="Where NFL players have been seen signing autographs, where they are signing next, how each training camp handles signing, and likely 2027 camp ticket dates.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=Saira+Extra+Condensed:wght@700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e1711);--ink:light-dark(#12201a,#eef4ef);--soft:light-dark(#4c5b53,#a9b9af);--line:light-dark(#cfd8d2,#2c3b32);--turf:light-dark(#1d6a3b,#14502b);--turf2:light-dark(#236f42,#195a32);--flag:#ffd21f;--link:light-dark(#14592f,#8fd9a8);--field:light-dark(#fff,#16221a)}
@@ -32,7 +32,7 @@ header h1{font-size:clamp(38px,7vw,52px)}header p{margin:8px 0 20px}
 #tabs{display:flex;flex-wrap:wrap;gap:4px}@media(max-width:560px){#tabs a{padding:11px 12px}}#tabs a{color:#fff;text-decoration:none;font-weight:700;padding:11px 16px;min-height:44px;border-radius:4px 4px 0 0}#tabs a[aria-current]{background:#fff;color:#12201a}
 [hidden]{display:none!important}
 </style>
-<header><div class="wrap"><h1>Football autograph tracker</h1><p id="lead">Where players have actually been seen signing. Tap a zone to filter by how.</p><nav id="tabs"><a href="#sightings" aria-current="page">Sightings</a><a href="#camps">Training camps</a><a href="#tickets">Likely ticket dates for <span class="yr">2027</span></a></nav></div><div id="field" role="group" aria-label="Ways of signing"></div></header>
+<header><div class="wrap"><h1>Football autograph tracker</h1><p id="lead">Where players have actually been seen signing. Tap a zone to filter by how.</p><nav id="tabs"><a href="#sightings" aria-current="page">Sightings</a><a href="#events">Coming up</a><a href="#camps">Training camps</a><a href="#tickets">Likely ticket dates for <span class="yr">2027</span></a></nav></div><div id="field" role="group" aria-label="Ways of signing"></div></header>
 <style>
 #tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding-block:20px 12px}
 @media(max-width:760px){#tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -64,6 +64,21 @@ li .tag{font-size:13px;font-weight:600;background:var(--flag);color:#12201a;bord
 #none{padding:20px 0 48px}footer{background:var(--turf);color:#fff;padding-block:28px}footer h2{font-size:30px;margin-bottom:8px}footer p+p{margin-top:10px}
 </style>
 <div class="wrap"><div id="list"></div><p id="none" hidden>No sightings match. Clear a filter to see more.</p></div>
+</main>
+<style>
+#events-view{padding-block:24px 40px}#events-view h2{font-size:34px}#events-view .intro{margin:8px 0 16px}
+#etools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-bottom:16px}
+@media(max-width:760px){#etools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main id="events-view" hidden>
+<div class="wrap"><h2>Signings coming up</h2>
+<p class="intro">Public signings at stores and shows, with current and former players. Players cancel and tickets sell out, so check the organizer's page before you travel. Times are local.</p>
+<div id="etools">
+<label>State<select id="e-state"></select></label>
+<label>Team<select id="e-team"></select></label>
+<label>Player<input id="e-player" placeholder="Any player" autocomplete="off"></label></div>
+<strong id="e-count" role="status"></strong></div>
+<div id="e-list"></div>
 </main>
 <style>
 #camps-view{padding-block:24px 40px}#camps-view h2{font-size:34px}#camps-view .intro{margin:8px 0 16px}
@@ -101,7 +116,7 @@ li .tag{font-size:13px;font-weight:600;background:var(--flag);color:#12201a;bord
 {
 const T={ARI:'Arizona Cardinals',ATL:'Atlanta Falcons',BAL:'Baltimore Ravens',BUF:'Buffalo Bills',CAR:'Carolina Panthers',CHI:'Chicago Bears',CIN:'Cincinnati Bengals',CLE:'Cleveland Browns',DAL:'Dallas Cowboys',DEN:'Denver Broncos',DET:'Detroit Lions',GB:'Green Bay Packers',HOU:'Houston Texans',IND:'Indianapolis Colts',JAX:'Jacksonville Jaguars',KC:'Kansas City Chiefs',LV:'Las Vegas Raiders',LAC:'Los Angeles Chargers',LAR:'Los Angeles Rams',MIA:'Miami Dolphins',MIN:'Minnesota Vikings',NE:'New England Patriots',NO:'New Orleans Saints',NYG:'New York Giants',NYJ:'New York Jets',PHI:'Philadelphia Eagles',PIT:'Pittsburgh Steelers',SF:'San Francisco 49ers',SEA:'Seattle Seahawks',TB:'Tampa Bay Buccaneers',TEN:'Tennessee Titans',WAS:'Washington Commanders'};
 const W={camp:'Training camp',pre:'Preseason',reg:'Regular season',post:'Postseason',mail:'By mail',event:'Events and other'};
-let BASE=[],K=[],D={},B={},Y='';
+let BASE=[],K=[],D={},B={},Y='',EV=[];
 const G={1:'Kids-only sessions',2:'Signing for all ages',3:'Rules not confirmed'};
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
@@ -140,6 +155,16 @@ function camps(){const a=+$('k-age').value,t=$('k-team').value,y=+$('k-type').va
  $('k-list').innerHTML=[1,2,3].map(g=>{const R=L.filter(c=>c[2]===g);return R.length?`<div class="grp"><div class="wrap"><h3>${G[g]}</h3></div></div><div class="wrap camps">${R.map(c=>{const n=new Set([...BASE,...live].filter(r=>r.t===c[0]&&r.w==='camp'&&r.ok).map(r=>norm(r.p))).size;return `<article><div class="ab">${c[0]}</div><div><h3>${T[c[0]]}</h3><span class="sub">${esc(c[1])}</span>${g===1?`<br><span class="age">${ages(c[3],c[4])}</span>`:''}<p>${esc(c[5])} <a href="${esc(c[6])}" target="_blank" rel="noopener">${esc(host(c[6]))}</a></p><p class="tix"><b>${D[c[0]][0]==='9'?'Tickets: ':(D[c[0]][4]==='confirmed'?'Ticket date: ':'Likely ticket date: ')}${esc(D[c[0]][1])}${D[c[0]][0]==='9'?'':', '+esc(Y)}</b><br>${esc(D[c[0]][2])} <a href="${esc(D[c[0]][3])}" target="_blank" rel="noopener">${esc(host(D[c[0]][3]))}</a></p>${n?`<button type="button" class="go" data-t="${c[0]}">See ${n} ${n===1?'player':'players'} who signed at camp</button>`:''}</div></article>`}).join('')}</div>`:''}).join('')}
 for(const i of['k-age','k-team','k-type'])$(i).addEventListener('change',camps);
 $('k-list').addEventListener('click',e=>{const b=e.target.closest('.go');if(!b)return;$('clear').click();$('team').value=b.dataset.t;way='camp';draw();location.hash='sightings'});
+$('e-team').innerHTML=$('team').innerHTML;
+const link=(u,t)=>/^https:\/\//.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:'';
+const wk=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'long'})+', '+day(d);
+const st=e=>e.place.split(', ').pop();
+function upcoming(){const n=new Date,t=[n.getFullYear(),n.getMonth()+1,n.getDate()].map(x=>String(x).padStart(2,'0')).join('-');return EV.filter(e=>(e.end_date||e.date)>=t)}
+function events(){const s=$('e-state').value,t=$('e-team').value,q=norm($('e-player').value),A=upcoming();
+ const L=A.filter(e=>(!s||st(e)===s)&&(!t||e.team===t)&&(!q||norm(e.player).includes(q))).sort((a,b)=>a.date.localeCompare(b.date)||a.player.localeCompare(b.player));
+ $('e-count').textContent=L.length?`${L.length} ${L.length===1?'player':'players'} signing`:A.length?'No match. Try another state, team or player.':'No signings listed right now. Check back soon.';
+ $('e-list').innerHTML=[...new Set(L.map(e=>e.date))].map(d=>`<div class="grp"><div class="wrap"><h3>${esc(wk(d))}</h3></div></div><div class="wrap camps">${L.filter(e=>e.date===d).map(e=>`<article><div class="ab">${esc(e.team)}</div><div><h3>${esc(e.player)}</h3><span class="sub">${e.former?'Former player, ':''}${esc(T[e.team]||'')}</span><p><b>${esc(e.time)}${e.end_date?', through '+esc(day(e.end_date)):''}</b><br>${esc(e.event)}<br>${e.venue?esc(e.venue)+', ':''}${esc(e.place)}</p><p class="tix"><b>${esc(e.price||'Price not listed')}</b>${e.note?'<br>'+esc(e.note):''}</p><p>${e.tickets?link(e.tickets,e.source===e.tickets?'Tickets and details':'Tickets')+' &nbsp; ':''}${e.source!==e.tickets?link(e.source,'Details at '+host(e.source)):''}${e.confirmed?'':' <span class="age">Not confirmed by organizer</span>'}</p></div></article>`).join('')}</div>`).join('')}
+for(const i of['e-state','e-team'])$(i).addEventListener('change',events);$('e-player').addEventListener('input',events);
 let sk='date',sd=1;
 function dates(){const E=Object.entries(D),n=x=>T[x[0]];
  E.sort((x,y)=>sk==='team'?sd*n(x).localeCompare(n(y)):(x[1][0]==='9')-(y[1][0]==='9')||sd*x[1][0].localeCompare(y[1][0])||n(x).localeCompare(n(y)));
@@ -147,18 +172,19 @@ function dates(){const E=Object.entries(D),n=x=>T[x[0]];
  for(const h of $('tt').tHead.rows[0].cells){const on=h.dataset.k===sk;h.setAttribute('aria-sort',on?(sd>0?'ascending':'descending'):'none');h.querySelector('span').textContent=on?(sd>0?'\u2191':'\u2193'):'\u2195'}}
 $('tt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  const k=b.id.slice(3);sd=k===sk?-sd:1;sk=k;dates()});
-const V={sightings:'Where players have actually been seen signing. Tap a zone to filter by how.',camps:"Where each team's players sign at training camp, and which camps also run a session just for kids.",tickets:'When each team is likely to release camp tickets, with links to get them.'};
+const V={sightings:'Where players have actually been seen signing. Tap a zone to filter by how.',events:'Where players are due to sign next, with times, places and prices.',camps:"Where each team's players sign at training camp, and which camps also run a session just for kids.",tickets:'When each team is likely to release camp tickets, with links to get them.'};
 function show(){const h=location.hash.slice(1),k=V[h]?h:'sightings';for(const v in V)$(v+'-view').hidden=v!==k;$('field').hidden=k!=='sightings';$('lead').textContent=V[k];
  for(const a of $('tabs').children)a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0)}
 addEventListener('hashchange',show);
 const get=f=>fetch('data/'+f+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(f);return r.json()});
-Promise.all(['sightings','camps','tickets','meta'].map(get)).then(([a,k,t,m])=>{
+Promise.all(['sightings','camps','tickets','meta','events'].map(get)).then(([a,k,t,m,v])=>{EV=v;
  BASE=a.map(r=>({p:r.player,t:r.team,w:r.way,d:r.date,n:r.details,u:r.source,fan:r.fan,ok:r.signed}));
  K=k.map(c=>[c.team,c.site,c.group,c.min_age,c.max_age,c.how,c.source]);Y=m.ticket_year;
  for(const x of t){D[x.team]=[x.sort,x.when,x.history,x.source,x.status];B[x.team]=x.page}
  for(const e of document.querySelectorAll('.yr'))e.textContent=Y;$('upd').textContent=day(m.updated);
  $('camp-title').textContent=k.filter(c=>c.group===2).length+' camps sign for all ages, and '+k.filter(c=>c.group===1).length+' have sessions just for kids';
- lists();draw();camps();dates()}).catch(()=>{$('count').textContent=$('k-count').textContent='The data could not be loaded. Try reloading the page.'});
+ $('e-state').innerHTML='<option value="">All states</option>'+[...new Set(upcoming().map(st))].sort().map(x=>`<option>${esc(x)}</option>`).join('');
+ lists();draw();camps();dates();events()}).catch(()=>{$('count').textContent=$('k-count').textContent=$('e-count').textContent='The data could not be loaded. Try reloading the page.'});
 show();
 
 }

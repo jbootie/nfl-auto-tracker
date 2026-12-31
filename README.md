@@ -1,12 +1,13 @@
 # Football Autograph Tracker
 
-Where NFL players have been seen signing, how each training camp handles autographs, and when camp tickets are likely to come out. A fan project, not affiliated with the NFL or any team.
+Where NFL players have been seen signing, where they are signing next, how each training camp handles autographs, and when camp tickets are likely to come out. A fan project, not affiliated with the NFL or any team.
 
 The page is `index.html`. Everything it shows comes from `data/`.
 
 | File | What it holds |
 |---|---|
 | `sightings.json` | One line per report of a player signing, or not signing |
+| `events.json` | Upcoming public signings, one line per player. Past dates hide themselves |
 | `camps.json` | Camp site and signing rules. `group`: 1 kids only, 2 all ages, 3 not confirmed |
 | `tickets.json` | Ticket date per team. `status`: `estimate`, `confirmed` or `none` |
 | `meta.json` | Last update and the ticket year |
@@ -22,6 +23,16 @@ The page is `index.html`. Everything it shows comes from `data/`.
 - Never include home addresses, private places, or the names of fans or children.
 - Mark a ticket date `confirmed` only when the team has announced it.
 - Check for an existing entry before adding one.
+
+## Rules for upcoming signings
+
+- Only public signings in person. Leave out private and mail-in signings, and events with books or items signed ahead of time.
+- The organizer, venue or ticket seller should name the player and the date. Set `confirmed` to `false` when only listing sites do, and then only if two of them agree.
+- `team` is the player's current team. For a former player, use the team he is best known for and set `former` to `true`.
+- `place` is always `City, ST`. Use business addresses only.
+- `end_date` is for signings where the exact day is not announced. Otherwise leave it empty.
+- `price` is the cheapest autograph, not an add-on. Leave it empty if it is not listed.
+- After the event, a source must say he signed before it goes in `sightings.json`.
 
 Changes go through a pull request. `scripts/validate.py` checks the files automatically.
 
