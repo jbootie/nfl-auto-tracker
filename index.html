@@ -29,10 +29,10 @@ header h1{font-size:clamp(38px,7vw,52px)}header p{margin:8px 0 20px}
 #field b{display:block;font:800 clamp(44px,8vw,84px)/1 "Saira Extra Condensed","Arial Narrow",sans-serif}
 #field button[aria-pressed=true]{background:var(--flag);color:#12201a}
 @media(max-width:640px){#field{grid-template-columns:repeat(3,minmax(0,1fr))}#field button:nth-child(3){border-right:0}#field button:nth-child(-n+3){border-bottom:2px solid #fff}#field button{font-size:14px}}
-#tabs{display:flex;flex-wrap:wrap;gap:4px}@media(max-width:560px){#tabs a{padding:11px 12px}}#tabs a{color:#fff;text-decoration:none;font-weight:700;padding:11px 16px;min-height:44px;border-radius:4px 4px 0 0}#tabs a[aria-current]{background:#fff;color:#12201a}
+#tabs{display:flex;flex-wrap:wrap;gap:4px}@media(max-width:560px){#tabs a{padding:11px 12px}}#tabs a{border:1px solid #000;color:#fff;text-decoration:none;font-weight:700;padding:11px 16px;min-height:44px;border-radius:4px 4px 0 0}#tabs a[aria-current]{background:#fff;color:#12201a}
 [hidden]{display:none!important}
 </style>
-<header><div class="wrap"><h1>Football autograph tracker</h1><p id="lead">Where players have actually been seen signing. Tap a zone to filter by how.</p><nav id="tabs"><a href="#sightings" aria-current="page">Sightings</a><a href="#events">Coming up</a><a href="#camps">Training camps</a><a href="#tickets">Likely ticket dates for <span class="yr">2027</span></a></nav></div><div id="field" role="group" aria-label="Ways of signing"></div></header>
+<header><div class="wrap"><h1>Football autograph tracker</h1><p id="lead">Where players have actually been seen signing. Tap a zone to filter by how.</p><nav id="tabs"><a href="#sightings" aria-current="page">Sightings</a><a href="#events">Upcoming signings</a><a href="#camps">Training camps</a><a href="#tickets">Likely training ticket dates for <span class="yr">2027</span></a></nav></div><div id="field" role="group" aria-label="Ways of signing"></div></header>
 <style>
 #tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding-block:20px 12px}
 @media(max-width:760px){#tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -71,7 +71,7 @@ li .tag{font-size:13px;font-weight:600;background:var(--flag);color:#12201a;bord
 @media(max-width:760px){#etools{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <main id="events-view" hidden>
-<div class="wrap"><h2>Signings coming up</h2>
+<div class="wrap"><h2>Upcoming signings</h2>
 <p class="intro">Public signings at stores and shows, with current and former players. Players cancel and tickets sell out, so check the organizer's page before you travel. Times are local.</p>
 <div id="etools">
 <label>State<select id="e-state"></select></label>
@@ -107,7 +107,7 @@ li .tag{font-size:13px;font-weight:600;background:var(--flag);color:#12201a;bord
 <strong id="k-count" role="status"></strong></div>
 <div id="k-list"></div>
 </main>
-<main id="tickets-view" hidden><div class="wrap" id="cal"><h2>Likely ticket dates for <span class="yr">2027</span></h2>
+<main id="tickets-view" hidden><div class="wrap" id="cal"><h2>Likely training ticket dates for <span class="yr">2027</span></h2>
 <p>Most are the same weekday as last time, a year later. Dates marked confirmed were announced by the team. Teams often announce just a day or two ahead, and free tickets can go within hours.</p>
 <p>Tap a team to open its official camp page, where tickets are offered. Tap a heading to sort. Teams with no camp tickets stay at the bottom when you sort by date.</p>
 <table id="tt"><thead><tr><th scope="col" data-k="team"><button type="button" id="by-team">Team<span aria-hidden="true"></span></button></th><th scope="col" data-k="date"><button type="button" id="by-date">Likely date<span aria-hidden="true"></span></button></th></tr></thead><tbody></tbody></table></div></main>
