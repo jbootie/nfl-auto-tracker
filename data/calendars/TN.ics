@@ -1,0 +1,33 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Football Autograph Tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:Football autograph signings in TN
+X-WR-CALNAME:Football autograph signings in TN
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:UTC
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:501378be1fc0fab7d9e4@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270103T140000Z
+DTEND:20270103T173000Z
+SUMMARY:Maurkice Pouncey autograph signing
+LOCATION:Terrible Tailgate\, 210 Sylvan Street\, Nashville\, TN
+DESCRIPTION:Tailgate signing\nTime: 8 to 11:30 a.m. (local)\nPrice: not lis
+ ted\nNot confirmed by the organizer.\nCheck the organizer's page before yo
+ u travel: players cancel and tickets sell out.\nhttps://www.cravetheauto.c
+ om/autograph-appearances/01/03/maurkice-pouncey
+URL:https://www.cravetheauto.com/autograph-appearances/01/03/maurkice-pounc
+ ey
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

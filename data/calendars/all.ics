@@ -1,0 +1,399 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Football Autograph Tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:Football autograph signings
+X-WR-CALNAME:Football autograph signings
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:UTC
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:4ef222fae0ef8370366f@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270103T190000Z
+DTEND:20270103T200000Z
+SUMMARY:Antonio Brown autograph signing
+LOCATION:Hobby Box\, 2600 Flatbush Avenue\, Brooklyn\, NY
+DESCRIPTION:Store signing\nTime: 2 to 3 p.m. (local)\nPrice: not listed\nCh
+ eck the organizer's page before you travel: players cancel and tickets sel
+ l out.\nhttps://www.eventbrite.com/e/meet-antonio-brown-at-hobby-box-brook
+ lyn-autographs-photo-ops-tickets-2006450443288
+URL:https://www.eventbrite.com/e/meet-antonio-brown-at-hobby-box-brooklyn-a
+ utographs-photo-ops-tickets-2006450443288
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cc63357b986d74380d86@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270103T190000Z
+DTEND:20270103T200000Z
+SUMMARY:Jeff Garcia autograph signing
+LOCATION:Hilton Santa Clara\, 4949 Great America Parkway\, Santa Clara\, CA
+DESCRIPTION:End Zone Tailgate Party\nTime: 11 a.m. to noon (local)\nPrice: 
+ $30\nBefore the 49ers and Eagles game\nNot confirmed by the organizer.\nCh
+ eck the organizer's page before you travel: players cancel and tickets sel
+ l out.\nhttps://mjmauthentics.com/shop/ols/categories/autograph-signings
+URL:https://mjmauthentics.com/shop/ols/categories/autograph-signings
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:501378be1fc0fab7d9e4@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270103T140000Z
+DTEND:20270103T173000Z
+SUMMARY:Maurkice Pouncey autograph signing
+LOCATION:Terrible Tailgate\, 210 Sylvan Street\, Nashville\, TN
+DESCRIPTION:Tailgate signing\nTime: 8 to 11:30 a.m. (local)\nPrice: not lis
+ ted\nNot confirmed by the organizer.\nCheck the organizer's page before yo
+ u travel: players cancel and tickets sell out.\nhttps://www.cravetheauto.c
+ om/autograph-appearances/01/03/maurkice-pouncey
+URL:https://www.cravetheauto.com/autograph-appearances/01/03/maurkice-pounc
+ ey
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:53eb004d622aaa3e77db@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270103T183000Z
+DTEND:20270103T193000Z
+SUMMARY:Ricky Watters autograph signing
+LOCATION:Hilton Santa Clara\, 4949 Great America Parkway\, Santa Clara\, CA
+DESCRIPTION:End Zone Tailgate Party\nTime: 10:30 to 11:30 a.m. (local)\nPri
+ ce: $50\nBefore the 49ers and Eagles game\nNot confirmed by the organizer.
+ \nCheck the organizer's page before you travel: players cancel and tickets
+  sell out.\nhttps://mjmauthentics.com/shop/ols/categories/autograph-signin
+ gs
+URL:https://mjmauthentics.com/shop/ols/categories/autograph-signings
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fd14e991855f0d66202c@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270105T230000Z
+DURATION:PT1H
+SUMMARY:Zach Ertz autograph signing
+LOCATION:Dynasty Sports & Framing\, Oxford Valley Mall\, 2300 E. Lincoln Hi
+ ghway\, Langhorne\, PA
+DESCRIPTION:Store signing\nTime: 6 p.m. (local)\nPrice: From $119\nTickets 
+ showed as sold out on Dec 31\nCheck the organizer's page before you travel
+ : players cancel and tickets sell out.\nhttps://shopdynastysports.com/prod
+ ucts/zach-ertz-philly-legend-experience-tickets
+URL:https://shopdynastysports.com/products/zach-ertz-philly-legend-experien
+ ce-tickets
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ca61ef367e6335461f5b@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270109T000000Z
+DURATION:PT1H
+SUMMARY:Chris Olave autograph signing
+LOCATION:House of Cards\, 710 Canal Street\, New Orleans\, LA
+DESCRIPTION:Store opening\nTime: 6 p.m. (local)\nPrice: From $99\nFree to a
+ ttend. Buy autographs online ahead of time\nCheck the organizer's page bef
+ ore you travel: players cancel and tickets sell out.\nhttps://officialhous
+ eofcards.com/canal-st-grand-opening-event
+URL:https://officialhouseofcards.com/canal-st-grand-opening-event
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cd75bce6aa5117c1e705@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270108T230000Z
+DTEND:20270109T000000Z
+SUMMARY:Dawson Knox autograph signing
+LOCATION:Dave & Adam's\, 8075 Sheridan Drive\, Williamsville\, NY
+DESCRIPTION:Store signing\nTime: 6 to 7 p.m. (local)\nPrice: From $62.50\nB
+ ring your own item\nCheck the organizer's page before you travel: players 
+ cancel and tickets sell out.\nhttps://events.leapevents.com/event/dawson-k
+ nox-scott-norwood-dual-autograph-signing
+URL:https://events.leapevents.com/event/dawson-knox-scott-norwood-dual-auto
+ graph-signing
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1946b1b4abce3c3dba2b@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270108T230000Z
+DTEND:20270109T000000Z
+SUMMARY:Scott Norwood autograph signing
+LOCATION:Dave & Adam's\, 8075 Sheridan Drive\, Williamsville\, NY
+DESCRIPTION:Store signing\nTime: 6 to 7 p.m. (local)\nPrice: From $26.50\nB
+ ring your own item\nCheck the organizer's page before you travel: players 
+ cancel and tickets sell out.\nhttps://events.leapevents.com/event/dawson-k
+ nox-scott-norwood-dual-autograph-signing
+URL:https://events.leapevents.com/event/dawson-knox-scott-norwood-dual-auto
+ graph-signing
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0b6aa5881e30d505fae2@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270109T180000Z
+DTEND:20270109T190000Z
+SUMMARY:Andre Johnson autograph signing
+LOCATION:Broward County Convention Center\, 1950 Eisenhower Boulevard\, For
+ t Lauderdale\, FL
+DESCRIPTION:The Hobby Card Show\nTime: 1 to 2 p.m. (local)\nPrice: From $12
+ 9\nShow admission is separate\, $10 for the day\nCheck the organizer's pag
+ e before you travel: players cancel and tickets sell out.\nhttps://www.pal
+ mbeachautographs.com/products/andre-johnson-miami-hurricanes-in-person-aut
+ ograph-event-at-the-hobby-card-show-public-signing-event-january-9th-2027
+URL:https://www.palmbeachautographs.com/products/andre-johnson-miami-hurric
+ anes-in-person-autograph-event-at-the-hobby-card-show-public-signing-event
+ -january-9th-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1af3eb46f56356e7ea25@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270109T163000Z
+DTEND:20270109T173000Z
+SUMMARY:Lamar Miller autograph signing
+LOCATION:Broward County Convention Center\, 1950 Eisenhower Boulevard\, For
+ t Lauderdale\, FL
+DESCRIPTION:The Hobby Card Show\nTime: 11:30 a.m. to 12:30 p.m. (local)\nPr
+ ice: From $25\nShow admission is separate\, $10 for the day\nCheck the org
+ anizer's page before you travel: players cancel and tickets sell out.\nhtt
+ ps://www.palmbeachautographs.com/products/lamar-miller-miami-dolphins-in-p
+ erson-autograph-event-at-the-hobby-card-show-public-signing-event-january-
+ 9th-2027
+URL:https://www.palmbeachautographs.com/products/lamar-miller-miami-dolphin
+ s-in-person-autograph-event-at-the-hobby-card-show-public-signing-event-ja
+ nuary-9th-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:70bd1ed0c215fda71a27@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270109T163000Z
+DTEND:20270109T173000Z
+SUMMARY:Ronnie Brown autograph signing
+LOCATION:Broward County Convention Center\, 1950 Eisenhower Boulevard\, For
+ t Lauderdale\, FL
+DESCRIPTION:The Hobby Card Show\nTime: 11:30 a.m. to 12:30 p.m. (local)\nPr
+ ice: From $30\nShow admission is separate\, $10 for the day\nCheck the org
+ anizer's page before you travel: players cancel and tickets sell out.\nhtt
+ ps://www.palmbeachautographs.com/products/ronnie-brown-miami-dolphins-in-p
+ erson-autograph-event-at-the-hobby-card-show-public-signing-event-january-
+ 9th-2027
+URL:https://www.palmbeachautographs.com/products/ronnie-brown-miami-dolphin
+ s-in-person-autograph-event-at-the-hobby-card-show-public-signing-event-ja
+ nuary-9th-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fc76bf40d78e87510806@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270109T163000Z
+DTEND:20270109T173000Z
+SUMMARY:Zach Thomas autograph signing
+LOCATION:Broward County Convention Center\, 1950 Eisenhower Boulevard\, For
+ t Lauderdale\, FL
+DESCRIPTION:The Hobby Card Show\nTime: 11:30 a.m. to 12:30 p.m. (local)\nPr
+ ice: From $120\nShow admission is separate\, $10 for the day\nCheck the or
+ ganizer's page before you travel: players cancel and tickets sell out.\nht
+ tps://www.palmbeachautographs.com/products/zach-thomas-miami-dolphins-in-p
+ erson-autograph-event-at-the-hobby-card-show-public-signing-event-january-
+ 9th-2027
+URL:https://www.palmbeachautographs.com/products/zach-thomas-miami-dolphins
+ -in-person-autograph-event-at-the-hobby-card-show-public-signing-event-jan
+ uary-9th-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:21b4bdac8feb85ff6fc9@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270112T230000Z
+DURATION:PT1H
+SUMMARY:Bucky Irving autograph signing
+LOCATION:Palm Beach Autographs\, Brandon Exchange\, 311 Brandon Town Center
+  Drive\, Brandon\, FL
+DESCRIPTION:Store signing\nTime: 6 p.m. (local)\nPrice: From $85\nCheck the
+  organizer's page before you travel: players cancel and tickets sell out.\
+ nhttps://www.palmbeachautographs.com/products/bucky-irving-in-store-tampa-
+ bay-buccaneers-public-autograph-signing-event-in-brandon-exchange-january-
+ 12th-2027
+URL:https://www.palmbeachautographs.com/products/bucky-irving-in-store-tamp
+ a-bay-buccaneers-public-autograph-signing-event-in-brandon-exchange-januar
+ y-12th-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f9c330d0eb2297dd1d42@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270115T230000Z
+DTEND:20270116T000000Z
+SUMMARY:Kordell Stewart autograph signing
+LOCATION:Baseball Card Castle\, 20555 Route 19\, Cranberry Township\, PA
+DESCRIPTION:Store signing\nTime: 6 to 7 p.m. (local)\nPrice: not listed\nLi
+ mited to 200 tickets\, one autograph each\nCheck the organizer's page befo
+ re you travel: players cancel and tickets sell out.\nhttps://www.eventbrit
+ e.com/e/kordell-stewart-autograph-session-jan-15-2027-tickets-200774289805
+ 5
+URL:https://www.eventbrite.com/e/kordell-stewart-autograph-session-jan-15-2
+ 027-tickets-2007742898055
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:8635e2f469270b7492f0@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Anthony Hill Jr. autograph signing (time not announced)
+LOCATION:Marriott Dallas Allen Hotel & Convention Center\, 777 Watters Cree
+ k Boulevard\, Allen\, TX
+DESCRIPTION:Dallas Card Show\nTime not announced\nPrice: From $50\nShow adm
+ ission is separate\, $15 for the day\nCheck the organizer's page before yo
+ u travel: players cancel and tickets sell out.\nhttps://www.dallascardshow
+ .com/store/Anthony-Hill-Jr-At-the-Show-BASIC-Autograph-Ticket-p885135046
+URL:https://www.dallascardshow.com/store/Anthony-Hill-Jr-At-the-Show-BASIC-
+ Autograph-Ticket-p885135046
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bbe0f85f3e90e0c8e851@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Bob Lilly autograph signing (time not announced)
+LOCATION:Marriott Dallas Allen Hotel & Convention Center\, 777 Watters Cree
+ k Boulevard\, Allen\, TX
+DESCRIPTION:Dallas Card Show\nTime not announced\nPrice: From $35\nShow adm
+ ission is separate\, $15 for the day\nCheck the organizer's page before yo
+ u travel: players cancel and tickets sell out.\nhttps://www.dallascardshow
+ .com/store/Bob-Lilly-At-the-Show-BASIC-Autograph-Ticket-p860907670
+URL:https://www.dallascardshow.com/store/Bob-Lilly-At-the-Show-BASIC-Autogr
+ aph-Ticket-p860907670
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:5045c65ca70a7163710c@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270116T200000Z
+DTEND:20270116T220000Z
+SUMMARY:Jermaine Lewis autograph signing
+LOCATION:Glen Burnie Elks Lodge\, 878 Stevenson Road\, Severn\, MD
+DESCRIPTION:Baltimore Celebfest\nTime: 3 to 5 p.m. (local)\nPrice: $10 card
+ s\, $20 other items\nFree admission from 1 p.m.\nCheck the organizer's pag
+ e before you travel: players cancel and tickets sell out.\nhttps://baltimo
+ recelebfest.com/
+URL:https://baltimorecelebfest.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bff733fda91ea6eea1ea@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270118
+SUMMARY:Joe Montana autograph signing (day and time not announced)
+LOCATION:Santa Clara Convention Center\, 5001 Great America Parkway\, Santa
+  Clara\, CA
+DESCRIPTION:Cardshow Con\nDay and time not announced\nPrice: From $295\nSho
+ w admission is separate\nNot confirmed by the organizer.\nCheck the organi
+ zer's page before you travel: players cancel and tickets sell out.\nhttps:
+ //www.cardshowcon.com/joe-montana
+URL:https://www.cardshowcon.com/joe-montana
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f06fa581245a1e97aec5@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270116T200000Z
+DTEND:20270116T210000Z
+SUMMARY:Joe Washington autograph signing
+LOCATION:Glen Burnie Elks Lodge\, 878 Stevenson Road\, Severn\, MD
+DESCRIPTION:Baltimore Celebfest\nTime: 3 to 4 p.m. (local)\nPrice: $10 card
+ s\, $20 other items\nFree admission from 1 p.m.\nCheck the organizer's pag
+ e before you travel: players cancel and tickets sell out.\nhttps://baltimo
+ recelebfest.com/
+URL:https://baltimorecelebfest.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:e4d9d98f610a1fa61ec2@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Michael Taaffe autograph signing (time not announced)
+LOCATION:Marriott Dallas Allen Hotel & Convention Center\, 777 Watters Cree
+ k Boulevard\, Allen\, TX
+DESCRIPTION:Dallas Card Show\nTime not announced\nPrice: From $50\nShow adm
+ ission is separate\, $15 for the day\nCheck the organizer's page before yo
+ u travel: players cancel and tickets sell out.\nhttps://www.dallascardshow
+ .com/store/Michael-Taaffe-At-the-Show-BASIC-Autograph-Ticket-p885135066
+URL:https://www.dallascardshow.com/store/Michael-Taaffe-At-the-Show-BASIC-A
+ utograph-Ticket-p885135066
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:314d48eb8a6924663594@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Vince Young autograph signing (time not announced)
+LOCATION:Marriott Dallas Allen Hotel & Convention Center\, 777 Watters Cree
+ k Boulevard\, Allen\, TX
+DESCRIPTION:Dallas Card Show\nTime not announced\nPrice: From $60\nShow adm
+ ission is separate\, $15 for the day\nCheck the organizer's page before yo
+ u travel: players cancel and tickets sell out.\nhttps://www.dallascardshow
+ .com/store/Vince-Young-At-the-Show-BASIC-Autograph-Ticket-p885135029
+URL:https://www.dallascardshow.com/store/Vince-Young-At-the-Show-BASIC-Auto
+ graph-Ticket-p885135029
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:52168fd184a2dfb9033c@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Kaelon Black autograph signing (time not announced)
+LOCATION:Santa Clara County Fairgrounds\, 344 Tully Road\, San Jose\, CA
+DESCRIPTION:East Bay Card Show\nTime not announced\nPrice: $50\nShow admiss
+ ion is separate\, from $15\nCheck the organizer's page before you travel: 
+ players cancel and tickets sell out.\nhttps://www.tenthinningcardshow.com/
+ event-details/east-bay-card-show-feb-6-7
+URL:https://www.tenthinningcardshow.com/event-details/east-bay-card-show-fe
+ b-6-7
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:078f0197110c03df5548@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Osa Odighizuwa autograph signing (time not announced)
+LOCATION:Santa Clara County Fairgrounds\, 344 Tully Road\, San Jose\, CA
+DESCRIPTION:East Bay Card Show\nTime not announced\nPrice: $50\nShow admiss
+ ion is separate\, from $15\nCheck the organizer's page before you travel: 
+ players cancel and tickets sell out.\nhttps://www.tenthinningcardshow.com/
+ event-details/east-bay-card-show-feb-6-7
+URL:https://www.tenthinningcardshow.com/event-details/east-bay-card-show-fe
+ b-6-7
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2f0e5fcdb8f3c54f0ecd@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270306T170000Z
+DURATION:PT1H
+SUMMARY:Terry Bradshaw autograph signing
+LOCATION:Fiterman Sports\, 1318 State Highway 3\, Building C\, League City\
+ , TX
+DESCRIPTION:Store signing\nTime: 11 a.m. (local)\nPrice: From $179.99\nChec
+ k the organizer's page before you travel: players cancel and tickets sell 
+ out.\nhttps://www.fitermansports.com/event/terry-bradshaw-autograph-event-
+ fiterman-sports-league-city-tx/
+URL:https://www.fitermansports.com/event/terry-bradshaw-autograph-event-fit
+ erman-sports-league-city-tx/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

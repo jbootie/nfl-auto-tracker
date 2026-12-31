@@ -8,6 +8,7 @@ The page is `index.html`. Everything it shows comes from `data/`.
 |---|---|
 | `sightings.json` | One line per report of a player signing, or not signing |
 | `events.json` | Upcoming public signings, one line per player. Past dates hide themselves |
+| `calendars/` | Calendar feeds that visitors subscribe to, one per state. Built from `events.json`, so do not edit by hand |
 | `camps.json` | Camp site and signing rules. `group`: 1 kids only, 2 all ages, 3 not confirmed |
 | `tickets.json` | Ticket date per team. `status`: `estimate`, `confirmed` or `none` |
 | `meta.json` | Last update and the ticket year |
@@ -32,6 +33,8 @@ The page is `index.html`. Everything it shows comes from `data/`.
 - `place` is always `City, ST`. Use business addresses only.
 - `end_date` is for signings where the exact day is not announced. Otherwise leave it empty.
 - `price` is the cheapest autograph, not an add-on. Leave it empty if it is not listed.
+- After any change to `events.json`, run `python3 scripts/calendars.py` to rebuild the calendar feeds. The check fails if they are out of date.
+- Write `time` like `6 p.m.`, `6 to 7 p.m.` or `11 a.m. to noon`, so that calendars can read it. Anything else becomes an all-day event.
 - After the event, a source must say he signed before it goes in `sightings.json`.
 
 Changes go through a pull request. `scripts/validate.py` checks the files automatically.

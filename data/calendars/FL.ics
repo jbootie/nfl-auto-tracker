@@ -1,0 +1,111 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Football Autograph Tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:Football autograph signings in FL
+X-WR-CALNAME:Football autograph signings in FL
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:UTC
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:0b6aa5881e30d505fae2@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270109T180000Z
+DTEND:20270109T190000Z
+SUMMARY:Andre Johnson autograph signing
+LOCATION:Broward County Convention Center\, 1950 Eisenhower Boulevard\, For
+ t Lauderdale\, FL
+DESCRIPTION:The Hobby Card Show\nTime: 1 to 2 p.m. (local)\nPrice: From $12
+ 9\nShow admission is separate\, $10 for the day\nCheck the organizer's pag
+ e before you travel: players cancel and tickets sell out.\nhttps://www.pal
+ mbeachautographs.com/products/andre-johnson-miami-hurricanes-in-person-aut
+ ograph-event-at-the-hobby-card-show-public-signing-event-january-9th-2027
+URL:https://www.palmbeachautographs.com/products/andre-johnson-miami-hurric
+ anes-in-person-autograph-event-at-the-hobby-card-show-public-signing-event
+ -january-9th-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1af3eb46f56356e7ea25@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270109T163000Z
+DTEND:20270109T173000Z
+SUMMARY:Lamar Miller autograph signing
+LOCATION:Broward County Convention Center\, 1950 Eisenhower Boulevard\, For
+ t Lauderdale\, FL
+DESCRIPTION:The Hobby Card Show\nTime: 11:30 a.m. to 12:30 p.m. (local)\nPr
+ ice: From $25\nShow admission is separate\, $10 for the day\nCheck the org
+ anizer's page before you travel: players cancel and tickets sell out.\nhtt
+ ps://www.palmbeachautographs.com/products/lamar-miller-miami-dolphins-in-p
+ erson-autograph-event-at-the-hobby-card-show-public-signing-event-january-
+ 9th-2027
+URL:https://www.palmbeachautographs.com/products/lamar-miller-miami-dolphin
+ s-in-person-autograph-event-at-the-hobby-card-show-public-signing-event-ja
+ nuary-9th-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:70bd1ed0c215fda71a27@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270109T163000Z
+DTEND:20270109T173000Z
+SUMMARY:Ronnie Brown autograph signing
+LOCATION:Broward County Convention Center\, 1950 Eisenhower Boulevard\, For
+ t Lauderdale\, FL
+DESCRIPTION:The Hobby Card Show\nTime: 11:30 a.m. to 12:30 p.m. (local)\nPr
+ ice: From $30\nShow admission is separate\, $10 for the day\nCheck the org
+ anizer's page before you travel: players cancel and tickets sell out.\nhtt
+ ps://www.palmbeachautographs.com/products/ronnie-brown-miami-dolphins-in-p
+ erson-autograph-event-at-the-hobby-card-show-public-signing-event-january-
+ 9th-2027
+URL:https://www.palmbeachautographs.com/products/ronnie-brown-miami-dolphin
+ s-in-person-autograph-event-at-the-hobby-card-show-public-signing-event-ja
+ nuary-9th-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fc76bf40d78e87510806@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270109T163000Z
+DTEND:20270109T173000Z
+SUMMARY:Zach Thomas autograph signing
+LOCATION:Broward County Convention Center\, 1950 Eisenhower Boulevard\, For
+ t Lauderdale\, FL
+DESCRIPTION:The Hobby Card Show\nTime: 11:30 a.m. to 12:30 p.m. (local)\nPr
+ ice: From $120\nShow admission is separate\, $10 for the day\nCheck the or
+ ganizer's page before you travel: players cancel and tickets sell out.\nht
+ tps://www.palmbeachautographs.com/products/zach-thomas-miami-dolphins-in-p
+ erson-autograph-event-at-the-hobby-card-show-public-signing-event-january-
+ 9th-2027
+URL:https://www.palmbeachautographs.com/products/zach-thomas-miami-dolphins
+ -in-person-autograph-event-at-the-hobby-card-show-public-signing-event-jan
+ uary-9th-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:21b4bdac8feb85ff6fc9@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270112T230000Z
+DURATION:PT1H
+SUMMARY:Bucky Irving autograph signing
+LOCATION:Palm Beach Autographs\, Brandon Exchange\, 311 Brandon Town Center
+  Drive\, Brandon\, FL
+DESCRIPTION:Store signing\nTime: 6 p.m. (local)\nPrice: From $85\nCheck the
+  organizer's page before you travel: players cancel and tickets sell out.\
+ nhttps://www.palmbeachautographs.com/products/bucky-irving-in-store-tampa-
+ bay-buccaneers-public-autograph-signing-event-in-brandon-exchange-january-
+ 12th-2027
+URL:https://www.palmbeachautographs.com/products/bucky-irving-in-store-tamp
+ a-bay-buccaneers-public-autograph-signing-event-in-brandon-exchange-januar
+ y-12th-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

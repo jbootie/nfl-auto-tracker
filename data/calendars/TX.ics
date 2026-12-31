@@ -1,0 +1,98 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Football Autograph Tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:Football autograph signings in TX
+X-WR-CALNAME:Football autograph signings in TX
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:UTC
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:8635e2f469270b7492f0@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Anthony Hill Jr. autograph signing (time not announced)
+LOCATION:Marriott Dallas Allen Hotel & Convention Center\, 777 Watters Cree
+ k Boulevard\, Allen\, TX
+DESCRIPTION:Dallas Card Show\nTime not announced\nPrice: From $50\nShow adm
+ ission is separate\, $15 for the day\nCheck the organizer's page before yo
+ u travel: players cancel and tickets sell out.\nhttps://www.dallascardshow
+ .com/store/Anthony-Hill-Jr-At-the-Show-BASIC-Autograph-Ticket-p885135046
+URL:https://www.dallascardshow.com/store/Anthony-Hill-Jr-At-the-Show-BASIC-
+ Autograph-Ticket-p885135046
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bbe0f85f3e90e0c8e851@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Bob Lilly autograph signing (time not announced)
+LOCATION:Marriott Dallas Allen Hotel & Convention Center\, 777 Watters Cree
+ k Boulevard\, Allen\, TX
+DESCRIPTION:Dallas Card Show\nTime not announced\nPrice: From $35\nShow adm
+ ission is separate\, $15 for the day\nCheck the organizer's page before yo
+ u travel: players cancel and tickets sell out.\nhttps://www.dallascardshow
+ .com/store/Bob-Lilly-At-the-Show-BASIC-Autograph-Ticket-p860907670
+URL:https://www.dallascardshow.com/store/Bob-Lilly-At-the-Show-BASIC-Autogr
+ aph-Ticket-p860907670
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:e4d9d98f610a1fa61ec2@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Michael Taaffe autograph signing (time not announced)
+LOCATION:Marriott Dallas Allen Hotel & Convention Center\, 777 Watters Cree
+ k Boulevard\, Allen\, TX
+DESCRIPTION:Dallas Card Show\nTime not announced\nPrice: From $50\nShow adm
+ ission is separate\, $15 for the day\nCheck the organizer's page before yo
+ u travel: players cancel and tickets sell out.\nhttps://www.dallascardshow
+ .com/store/Michael-Taaffe-At-the-Show-BASIC-Autograph-Ticket-p885135066
+URL:https://www.dallascardshow.com/store/Michael-Taaffe-At-the-Show-BASIC-A
+ utograph-Ticket-p885135066
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:314d48eb8a6924663594@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Vince Young autograph signing (time not announced)
+LOCATION:Marriott Dallas Allen Hotel & Convention Center\, 777 Watters Cree
+ k Boulevard\, Allen\, TX
+DESCRIPTION:Dallas Card Show\nTime not announced\nPrice: From $60\nShow adm
+ ission is separate\, $15 for the day\nCheck the organizer's page before yo
+ u travel: players cancel and tickets sell out.\nhttps://www.dallascardshow
+ .com/store/Vince-Young-At-the-Show-BASIC-Autograph-Ticket-p885135029
+URL:https://www.dallascardshow.com/store/Vince-Young-At-the-Show-BASIC-Auto
+ graph-Ticket-p885135029
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2f0e5fcdb8f3c54f0ecd@footballautotracker.com
+DTSTAMP:20260101T000000Z
+DTSTART:20270306T170000Z
+DURATION:PT1H
+SUMMARY:Terry Bradshaw autograph signing
+LOCATION:Fiterman Sports\, 1318 State Highway 3\, Building C\, League City\
+ , TX
+DESCRIPTION:Store signing\nTime: 11 a.m. (local)\nPrice: From $179.99\nChec
+ k the organizer's page before you travel: players cancel and tickets sell 
+ out.\nhttps://www.fitermansports.com/event/terry-bradshaw-autograph-event-
+ fiterman-sports-league-city-tx/
+URL:https://www.fitermansports.com/event/terry-bradshaw-autograph-event-fit
+ erman-sports-league-city-tx/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
