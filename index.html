@@ -21,7 +21,7 @@ label{display:block;font-size:14px;font-weight:600}label>*{margin-top:4px;font-w
 <style>
 header{background:var(--turf);color:#fff;padding-top:28px}
 header h1{font-size:clamp(38px,7vw,52px)}header p{margin:8px 0 20px}
-#field{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:4px solid #fff}
+#field{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:4px solid var(--bg)}
 #field button{border:0;border-right:2px solid #fff;border-radius:0;color:#fff;background:var(--turf);padding:22px 8px 26px;text-align:center;position:relative;line-height:1.2}
 #field button:nth-child(even){background:var(--turf2)}#field button:last-child{border-right:0}
 #field button::before,#field button::after{content:"";position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,transparent 0 14px,#fff 14px 16px)}
@@ -29,10 +29,14 @@ header h1{font-size:clamp(38px,7vw,52px)}header p{margin:8px 0 20px}
 #field b{display:block;font:800 clamp(44px,8vw,84px)/1 "Saira Extra Condensed","Arial Narrow",sans-serif}
 #field button[aria-pressed=true]{background:var(--flag);color:#12201a}
 @media(max-width:640px){#field{grid-template-columns:repeat(3,minmax(0,1fr))}#field button:nth-child(3){border-right:0}#field button:nth-child(-n+3){border-bottom:2px solid #fff}#field button{font-size:14px}}
-#tabs{display:flex;flex-wrap:wrap;gap:4px}@media(max-width:560px){#tabs a{padding:11px 12px}}#tabs a{color:#fff;text-decoration:none;font-weight:700;padding:11px 16px;min-height:44px;border-radius:4px 4px 0 0}#tabs a[aria-current]{background:#fff;color:#12201a}
+#tabbar{box-shadow:inset 0 -1px #000}
+#tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}#tabs::-webkit-scrollbar{display:none}
+#tabs a{flex:none;border:1px solid #000;border-radius:6px 6px 0 0;padding:11px 16px;min-height:44px;color:#fff;background:rgb(0 0 0/.2);font-weight:700;text-decoration:none;white-space:nowrap}
+#tabs a:hover{background:rgb(0 0 0/.4)}#tabs a:focus-visible{outline-offset:-4px;box-shadow:none}
+#tabs a[aria-current]{background:var(--bg);color:var(--ink);border-bottom-color:var(--bg)}
 [hidden]{display:none!important}
 </style>
-<header><div class="wrap"><h1>Football autograph tracker</h1><p id="lead">Where players have actually been seen signing. Tap a zone to filter by how.</p><nav id="tabs"><a href="#sightings" aria-current="page">Sightings</a><a href="#events">Coming up</a><a href="#camps">Training camps</a><a href="#tickets">Likely ticket dates for <span class="yr">2027</span></a></nav></div><div id="field" role="group" aria-label="Ways of signing"></div></header>
+<header><div class="wrap"><h1>Football autograph tracker</h1><p id="lead">Where players have actually been seen signing. Tap a zone to filter by how.</p></div><div id="tabbar"><div class="wrap"><nav id="tabs" aria-label="Sections"><a href="#sightings" aria-current="page">Sightings</a><a href="#events">Upcoming signings</a><a href="#camps">Training camps</a><a href="#tickets">Likely training ticket dates for <span class="yr">2027</span></a></nav></div></div><div id="field" role="group" aria-label="Ways of signing"></div></header>
 <style>
 #tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding-block:20px 12px}
 @media(max-width:760px){#tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -71,7 +75,7 @@ li .tag{font-size:13px;font-weight:600;background:var(--flag);color:#12201a;bord
 @media(max-width:760px){#etools{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <main id="events-view" hidden>
-<div class="wrap"><h2>Signings coming up</h2>
+<div class="wrap"><h2>Upcoming signings</h2>
 <p class="intro">Public signings at stores and shows, with current and former players. Players cancel and tickets sell out, so check the organizer's page before you travel. Times are local.</p>
 <div id="etools">
 <label>State<select id="e-state"></select></label>
@@ -107,7 +111,7 @@ li .tag{font-size:13px;font-weight:600;background:var(--flag);color:#12201a;bord
 <strong id="k-count" role="status"></strong></div>
 <div id="k-list"></div>
 </main>
-<main id="tickets-view" hidden><div class="wrap" id="cal"><h2>Likely ticket dates for <span class="yr">2027</span></h2>
+<main id="tickets-view" hidden><div class="wrap" id="cal"><h2>Likely training ticket dates for <span class="yr">2027</span></h2>
 <p>Most are the same weekday as last time, a year later. Dates marked confirmed were announced by the team. Teams often announce just a day or two ahead, and free tickets can go within hours.</p>
 <p>Tap a team to open its official camp page, where tickets are offered. Tap a heading to sort. Teams with no camp tickets stay at the bottom when you sort by date.</p>
 <table id="tt"><thead><tr><th scope="col" data-k="team"><button type="button" id="by-team">Team<span aria-hidden="true"></span></button></th><th scope="col" data-k="date"><button type="button" id="by-date">Likely date<span aria-hidden="true"></span></button></th></tr></thead><tbody></tbody></table></div></main>
@@ -174,7 +178,8 @@ $('tt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
  const k=b.id.slice(3);sd=k===sk?-sd:1;sk=k;dates()});
 const V={sightings:'Where players have actually been seen signing. Tap a zone to filter by how.',events:'Where players are due to sign next, with times, places and prices.',camps:"Where each team's players sign at training camp, and which camps also run a session just for kids.",tickets:'When each team is likely to release camp tickets, with links to get them.'};
 function show(){const h=location.hash.slice(1),k=V[h]?h:'sightings';for(const v in V)$(v+'-view').hidden=v!==k;$('field').hidden=k!=='sightings';$('lead').textContent=V[k];
- for(const a of $('tabs').children)a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0)}
+ for(const a of $('tabs').children)a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ const n=$('tabs'),c=n.querySelector('[aria-current]');n.scrollLeft=c.offsetLeft-n.offsetLeft-(n.clientWidth-c.offsetWidth)/2;scrollTo(0,0)}
 addEventListener('hashchange',show);
 const get=f=>fetch('data/'+f+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(f);return r.json()});
 Promise.all(['sightings','camps','tickets','meta','events'].map(get)).then(([a,k,t,m,v])=>{EV=v;
