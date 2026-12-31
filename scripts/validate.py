@@ -38,6 +38,30 @@ for i, r in enumerate(load("sightings"), 1):
     check(key not in seen, w, "duplicate")
     seen.add(key)
 
+seen = set()
+for i, e in enumerate(load("events"), 1):
+    w = f"events #{i} ({e.get('player')})"
+    text = ("player", "date", "end_date", "time", "event", "venue", "place", "price", "note", "tickets", "source")
+    if set(e) != {*text, "team", "former", "confirmed"} or not all(isinstance(e[k], str) for k in text):
+        check(False, w, "wrong fields")
+        continue
+    check(all(e[k].strip() for k in ("player", "time", "event")), w, "player, time and event are required")
+    check(e["team"] in TEAMS, w, "unknown team")
+    for k in ("date", "end_date"):
+        try:
+            ok = (k == "end_date" and not e[k]) or datetime.date.fromisoformat(e[k]).isoformat() == e[k]
+        except ValueError:
+            ok = False
+        check(ok, w, f"{k} must be YYYY-MM-DD")
+    check(not e["end_date"] or e["end_date"] > e["date"], w, "end_date must be after date")
+    check(re.fullmatch(r".+, [A-Z]{2}", e["place"]) is not None, w, "place must be City, ST")
+    check(e["source"].startswith("https://") and (not e["tickets"] or e["tickets"].startswith("https://")), w, "links must be https")
+    check(isinstance(e["former"], bool) and isinstance(e["confirmed"], bool), w, "former and confirmed must be true or false")
+    check(len(e["note"]) <= 200, w, "note over 200 characters")
+    key = (e["player"], e["date"], e["place"])
+    check(key not in seen, w, "duplicate")
+    seen.add(key)
+
 camps = load("camps")
 for c in camps:
     w = f"camps ({c.get('team')})"
