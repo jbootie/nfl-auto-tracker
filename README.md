@@ -1,4 +1,4 @@
-# NFL autograph tracker
+# Football Autograph Tracker
 
 Where NFL players have been seen signing, how each training camp handles autographs, and when camp tickets are likely to come out. A fan project, not affiliated with the NFL or any team.
 
