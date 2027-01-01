@@ -1,0 +1,27 @@
+# Checks footballautotracker.com once a day and opens an issue for the repository owner if it fails.
+name: daily check
+
+on:
+  schedule:
+    - cron: "17 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check the live site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - run: python3 scripts/check_live.py https://footballautotracker.com --tries 6
+      - name: Alert
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/alert.sh "The live site failed its daily check" "footballautotracker.com did not load properly. If a recent change broke it, run **Actions > roll back > Run workflow**."

@@ -40,3 +40,40 @@ The page is `index.html`. Everything it shows comes from `data/`.
 Changes go through a pull request. `scripts/validate.py` checks the files automatically.
 
 To preview: `python3 -m http.server`, then open http://localhost:8000.
+
+## Publishing
+
+GitHub Actions publishes the site on Cloudflare. footballautotracker.com itself is still served by GitHub Pages until the domain moves, so for now the live copy on Cloudflare has its own `workers.dev` address.
+
+| What happens | Result |
+|---|---|
+| A pull request is opened or updated | The checks run, and the change goes to the staging site. With two open, staging shows the one pushed last |
+| A pull request is merged | The checks run again. If they pass, the live copy is updated and then checked |
+| **Actions > site > Run workflow** | Publishes again by hand. Live only from `main` |
+| **Actions > roll back > Run workflow** | Puts the previous version back in one step |
+| Once a day | footballautotracker.com is checked |
+
+The address is under **View deployment** on the pull request, and in the summary of each run.
+
+If a release, a roll back or the daily check fails, an issue is opened and assigned to the repository owner.
+
+**To undo a bad change:** run **roll back**, then revert its pull request. Without the revert, the next merge publishes the bad change again. Running **roll back** twice returns to the newer version.
+
+| File | What it does |
+|---|---|
+| `wrangler.toml` | The live and staging Workers on Cloudflare |
+| `scripts/build_site.py` | Copies `index.html` and `data/` into `public/`, the only folder that is published |
+| `scripts/check_live.py` | Checks a published site: version, page, data and calendar feeds |
+| `e2e/` | Browser tests at phone and desktop sizes |
+| `.github/workflows/` | `checks`, `site`, `roll-back` and `daily-check` |
+
+Publishing needs two repository secrets, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The token expires on January 1, 2028. Replace it before then, or publishing stops.
+
+To run the browser tests (Node 22 or later):
+
+```
+npm ci
+npx playwright install chromium
+npm run build
+npm test
+```

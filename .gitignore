@@ -1,1 +1,6 @@
 __pycache__/
+node_modules/
+public/
+.wrangler/
+test-results/
+playwright-report/

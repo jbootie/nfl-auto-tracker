@@ -1,0 +1,57 @@
+# Puts the version before the current one back, in one step: Actions > roll back > Run workflow.
+# Running it a second time returns to the newer version. The next merge publishes main again, so
+# revert the bad change too.
+name: roll back
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Which site
+        type: choice
+        options: [production, staging]
+        default: production
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ inputs.target }}
+  cancel-in-progress: false
+
+jobs:
+  roll-back:
+    name: Roll back
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    env:
+      TARGET: ${{ inputs.target }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Roll back and check
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          url=$(scripts/site_url.sh "$TARGET")
+          # A badly broken version may not say what it is. Roll back all the same.
+          before=$(python3 scripts/check_live.py "$url" --print-version || true)
+          if [ "$TARGET" = staging ]; then env=staging; else env=""; fi
+          npx wrangler rollback --env "$env" --yes --message "Roll back from ${before:-an unknown version}"
+          python3 scripts/check_live.py "$url" --not-version "$before" --tries 18
+          now=$(python3 scripts/check_live.py "$url" --print-version)
+          echo "Rolled back $TARGET from ${before:-an unknown version} to $now: $url" >> "$GITHUB_STEP_SUMMARY"
+      - name: Alert
+        if: failure() && inputs.target == 'production'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/alert.sh "Rolling back the site failed" "The roll back did not finish or the site failed its check afterwards. Look at the live site."

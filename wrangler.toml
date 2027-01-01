@@ -1,0 +1,18 @@
+# The site on Cloudflare: static files only, no server code. scripts/build_site.py makes public/.
+# GitHub Actions deploys both Workers (.github/workflows/site.yml). See README.md.
+name = "football-autograph-tracker"
+compatibility_date = "2026-12-01"
+workers_dev = true      # until footballautotracker.com moves here from GitHub Pages
+preview_urls = false
+
+[assets]
+directory = "./public"
+
+# `wrangler deploy --env staging` publishes football-autograph-tracker-staging, a separate Worker.
+[env.staging]
+name = "football-autograph-tracker-staging"
+workers_dev = true
+preview_urls = false
+
+[env.staging.assets]
+directory = "./public"
