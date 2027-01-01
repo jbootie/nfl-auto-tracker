@@ -1,0 +1,113 @@
+# Publishes the site on Cloudflare.
+# - A pull request goes to staging. The checks run beside it (checks.yml).
+# - A merge to main runs every check first, then goes live, then the live copy is checked.
+# - "Run workflow" publishes again by hand (live only from main).
+# If a release fails, an issue is opened for the repository owner.
+name: site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Where to publish
+        type: choice
+        options: [staging, production]
+        default: staging
+
+permissions:
+  contents: read
+
+env:
+  TARGET: ${{ (github.event_name == 'push' || inputs.target == 'production') && 'production' || 'staging' }}
+
+# One release at a time per site. roll-back.yml uses the same groups.
+concurrency:
+  group: site-${{ (github.event_name == 'push' || inputs.target == 'production') && 'production' || 'staging' }}
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    if: github.event_name == 'push' || inputs.target == 'production'
+    uses: ./.github/workflows/checks.yml
+
+  publish:
+    name: Publish
+    needs: checks
+    # Live only after the checks passed. Staging when they were skipped here. Pull requests from
+    # other people's copies of the repository get no secrets, so they are not published.
+    if: >-
+      !cancelled()
+      && (needs.checks.result == 'success'
+      || (needs.checks.result == 'skipped' && github.event_name != 'push' && inputs.target != 'production'))
+      && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: ${{ (github.event_name == 'push' || inputs.target == 'production') && 'production' || 'staging' }}
+      url: ${{ steps.address.outputs.url }}
+    steps:
+      - name: The live site is published only from main
+        if: env.TARGET == 'production' && github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::The live site is published only from main (this is $GITHUB_REF)."
+          exit 1
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Find the address
+        id: address
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          url=$(scripts/site_url.sh "$TARGET")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Build
+        env:
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          version="${SHA:0:7}-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          if [ "$TARGET" = staging ]; then flags=(--staging); else flags=(); fi
+          python3 scripts/build_site.py "${flags[@]}" --version "$version"
+      - name: Publish
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          if [ "$TARGET" = staging ]; then env=staging; else env=""; fi
+          npx wrangler deploy --env "$env" --tag "${VERSION%%-*}" --message "GitHub Actions: $VERSION"
+      - name: Check the published site
+        env:
+          URL: ${{ steps.address.outputs.url }}
+        run: |
+          python3 scripts/check_live.py "$URL" --version "$VERSION" --tries 18
+          echo "Published $VERSION to $TARGET: $URL" >> "$GITHUB_STEP_SUMMARY"
+
+  alert:
+    name: Alert
+    needs: [checks, publish]
+    if: failure() && github.event_name != 'pull_request' && (github.event_name == 'push' || inputs.target == 'production')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          CHECKS: ${{ needs.checks.result }}
+        run: |
+          if [ "$CHECKS" = success ]; then
+            text="The newest change passed its checks, but publishing it or checking the live site afterwards failed. Look at the live site. If it is broken, run **Actions > roll back > Run workflow**."
+          else
+            text="The newest change on main failed its checks, so it was not published. The live site still shows the version before it."
+          fi
+          scripts/alert.sh "A release of the site failed" "$text"
