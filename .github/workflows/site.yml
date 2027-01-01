@@ -44,10 +44,10 @@ jobs:
       || (needs.checks.result == 'skipped' && github.event_name != 'push' && inputs.target != 'production'))
       && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     environment:
       name: ${{ (github.event_name == 'push' || inputs.target == 'production') && 'production' || 'staging' }}
-      url: ${{ steps.address.outputs.url }}
+      url: ${{ (github.event_name == 'push' || inputs.target == 'production') && 'https://footballautotracker.com' || 'https://staging.footballautotracker.com' }}
     steps:
       - name: The live site is published only from main
         if: env.TARGET == 'production' && github.ref != 'refs/heads/main'
@@ -60,14 +60,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Find the address
-        id: address
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          url=$(scripts/site_url.sh "$TARGET")
-          echo "url=$url" >> "$GITHUB_OUTPUT"
       - name: Build
         env:
           SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -82,13 +74,17 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           WRANGLER_SEND_METRICS: "false"
         run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets (see README.md)."
+            exit 1
+          fi
           if [ "$TARGET" = staging ]; then env=staging; else env=""; fi
           npx wrangler deploy --env "$env" --tag "${VERSION%%-*}" --message "GitHub Actions: $VERSION"
       - name: Check the published site
         env:
-          URL: ${{ steps.address.outputs.url }}
+          URL: ${{ env.TARGET == 'production' && 'https://footballautotracker.com' || 'https://staging.footballautotracker.com' }}
         run: |
-          python3 scripts/check_live.py "$URL" --version "$VERSION" --tries 18
+          python3 scripts/check_live.py "$URL" --version "$VERSION" --tries 60
           echo "Published $VERSION to $TARGET: $URL" >> "$GITHUB_STEP_SUMMARY"
 
   alert:

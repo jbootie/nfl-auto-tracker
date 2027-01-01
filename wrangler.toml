@@ -1,18 +1,32 @@
-# The site on Cloudflare: static files only, no server code. scripts/build_site.py makes public/.
+# The site on Cloudflare. scripts/build_site.py makes public/, and src/index.js only redirects www.
 # GitHub Actions deploys both Workers (.github/workflows/site.yml). See README.md.
+#
+# A deploy from GitHub Actions points the addresses under `routes` at the Worker, and replaces DNS
+# records they already have.
 name = "football-autograph-tracker"
+main = "src/index.js"
 compatibility_date = "2026-12-01"
-workers_dev = true      # until footballautotracker.com moves here from GitHub Pages
+workers_dev = false
 preview_urls = false
+routes = [
+  {pattern = "footballautotracker.com", custom_domain = true},
+  {pattern = "www.footballautotracker.com", custom_domain = true},
+]
 
 [assets]
 directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/"]
 
 # `wrangler deploy --env staging` publishes football-autograph-tracker-staging, a separate Worker.
+# Staging must name its own routes. Without them it would inherit the live ones and take over the site.
 [env.staging]
 name = "football-autograph-tracker-staging"
-workers_dev = true
+workers_dev = false
 preview_urls = false
+routes = [{pattern = "staging.footballautotracker.com", custom_domain = true}]
 
 [env.staging.assets]
 directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/"]

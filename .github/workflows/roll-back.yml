@@ -42,10 +42,13 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           WRANGLER_SEND_METRICS: "false"
         run: |
-          url=$(scripts/site_url.sh "$TARGET")
+          if [ "$TARGET" = staging ]; then
+            env=staging url=https://staging.footballautotracker.com
+          else
+            env="" url=https://footballautotracker.com
+          fi
           # A badly broken version may not say what it is. Roll back all the same.
           before=$(python3 scripts/check_live.py "$url" --print-version || true)
-          if [ "$TARGET" = staging ]; then env=staging; else env=""; fi
           npx wrangler rollback --env "$env" --yes --message "Roll back from ${before:-an unknown version}"
           python3 scripts/check_live.py "$url" --not-version "$before" --tries 18
           now=$(python3 scripts/check_live.py "$url" --print-version)

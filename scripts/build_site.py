@@ -10,16 +10,10 @@ import argparse, json, pathlib, re, shutil
 root = pathlib.Path(__file__).resolve().parent.parent
 out = root / "public"
 ANALYTICS = re.compile(r"<!-- Cloudflare Web Analytics -->.*?<!-- End Cloudflare Web Analytics -->\n?", re.S)
-# Keep the workers.dev copies out of search engines, so that they do not compete with the real address.
 HEADERS = """/*
   X-Content-Type-Options: nosniff
-https://:name.:account.workers.dev/*
-  X-Robots-Tag: noindex
 """
-STAGING_HEADERS = """/*
-  X-Content-Type-Options: nosniff
-  X-Robots-Tag: noindex
-"""
+STAGING_HEADERS = HEADERS + "  X-Robots-Tag: noindex\n"  # keeps staging out of search engines
 
 
 def build(staging, version):
@@ -28,6 +22,7 @@ def build(staging, version):
         page, found = ANALYTICS.subn("", page)
         if found != 1:
             raise SystemExit(f"Expected one visitor counter in index.html, found {found}.")
+        page = page.replace("<head>", '<head><meta name="robots" content="noindex">', 1)
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir()
     (out / "index.html").write_text(page, encoding="utf-8")
