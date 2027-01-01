@@ -1,6 +1,7 @@
 // Expected counts come from data/, so the weekly data updates do not break these tests.
 import {test as base, expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
+import worker from '../src/index.js';
 
 const load = name => JSON.parse(readFileSync(new URL(`../public/data/${name}.json`, import.meta.url), 'utf8'));
 const sightings = load('sightings'), events = load('events'), camps = load('camps'), tickets = load('tickets');
@@ -93,4 +94,13 @@ test('calendar links lead to working feeds', async ({site, request, baseURL}) =>
     expect(r.headers()['content-type']).toContain('text/calendar');
     expect(await r.text()).toMatch(/^BEGIN:VCALENDAR/);
   }
+});
+
+test('www goes to the main address', async () => {
+  const env = {ASSETS: {fetch: () => new Response('the page')}};
+  const www = await worker.fetch(new Request('https://www.footballautotracker.com/?a=b'), env);
+  expect(www.status).toBe(301);
+  expect(www.headers.get('location')).toBe('https://footballautotracker.com/?a=b');
+  const main = await worker.fetch(new Request('https://footballautotracker.com/'), env);
+  expect(await main.text()).toBe('the page');
 });

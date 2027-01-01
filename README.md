@@ -43,17 +43,15 @@ To preview: `python3 -m http.server`, then open http://localhost:8000.
 
 ## Publishing
 
-GitHub Actions publishes the site on Cloudflare. footballautotracker.com itself is still served by GitHub Pages until the domain moves, so for now the live copy on Cloudflare has its own `workers.dev` address.
+GitHub Actions publishes the site on Cloudflare. The live site is footballautotracker.com, and the staging site is staging.footballautotracker.com.
 
 | What happens | Result |
 |---|---|
 | A pull request is opened or updated | The checks run, and the change goes to the staging site. With two open, staging shows the one pushed last |
-| A pull request is merged | The checks run again. If they pass, the live copy is updated and then checked |
+| A pull request is merged | The checks run again. If they pass, the live site is updated and then checked |
 | **Actions > site > Run workflow** | Publishes again by hand. Live only from `main` |
 | **Actions > roll back > Run workflow** | Puts the previous version back in one step |
 | Once a day | footballautotracker.com is checked |
-
-The address is under **View deployment** on the pull request, and in the summary of each run.
 
 If a release, a roll back or the daily check fails, an issue is opened and assigned to the repository owner.
 
@@ -61,7 +59,8 @@ If a release, a roll back or the daily check fails, an issue is opened and assig
 
 | File | What it does |
 |---|---|
-| `wrangler.toml` | The live and staging Workers on Cloudflare |
+| `wrangler.toml` | The live and staging Workers on Cloudflare, and their addresses |
+| `src/index.js` | Sends `www` to the main address |
 | `scripts/build_site.py` | Copies `index.html` and `data/` into `public/`, the only folder that is published |
 | `scripts/check_live.py` | Checks a published site: version, page, data and calendar feeds |
 | `e2e/` | Browser tests at phone and desktop sizes |
